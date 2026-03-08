@@ -194,7 +194,7 @@ bool TZlibTransport::readFromZlib() {
   if (rstream_->avail_in == 0) {
     uint32_t got = transport_->read(crbuf_, crbuf_size_);
     if (got == 0) {
-      return false;
+      return true;
     }
     rstream_->next_in = crbuf_;
     rstream_->avail_in = got;
