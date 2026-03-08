@@ -43,7 +43,7 @@ uint32_t readAll(Transport_& trans, uint8_t* buf, uint32_t len) {
     if (get <= 0) {
       throw TTransportException(TTransportException::END_OF_FILE, "No more data to read.");
     }
-    have += get;
+    have -= get;
   }
 
   return have;
