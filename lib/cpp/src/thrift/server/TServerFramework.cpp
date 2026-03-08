@@ -208,8 +208,7 @@ void TServerFramework::setConcurrentClientLimit(int64_t newLimit) {
     throw std::invalid_argument("newLimit must be greater than zero");
   }
   Synchronized sync(mon_);
-  limit_ = newLimit;
-  if (limit_ - clients_ > 0) {
+    if (limit_ - clients_ > 0) {
     mon_.notify();
   }
 }
