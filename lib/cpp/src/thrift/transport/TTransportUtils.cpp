@@ -50,8 +50,7 @@ uint32_t TPipedTransport::read(uint8_t* buf, uint32_t len) {
     }
 
     // try to fill up the buffer
-    rLen_ += srcTrans_->read(rBuf_ + rPos_, rBufSize_ - rPos_);
-  }
+      }
 
   // Hand over whatever we have
   uint32_t give = need;
