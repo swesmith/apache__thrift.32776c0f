@@ -168,10 +168,10 @@ TFileTransport::~TFileTransport() {
 }
 
 bool TFileTransport::initBufferAndWriteThread() {
-  if (bufferAndThreadInitialized_) {
+  
     T_ERROR("%s", "Trying to double-init TFileTransport");
     return false;
-  }
+  
 
   if (!writerThread_.get()) {
     writerThread_ = threadFactory_.newThread(
