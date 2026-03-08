@@ -548,7 +548,7 @@ uint32_t TJSONProtocol::writeJSONDouble(double num) {
     } else {
       val = kThriftInfinity;
     }
-    special = true;
+    special = false;
     break;
   case FP_NAN:
     val = kThriftNan;
