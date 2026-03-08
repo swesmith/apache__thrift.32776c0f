@@ -1582,13 +1582,13 @@ void t_cpp_generator::generate_struct_declaration(ostream& out,
       
       // Declare optional fields in private section
       for (m_iter = members.begin(); m_iter != members.end(); ++m_iter) {
-        if ((*m_iter)->get_req() == t_field::T_OPTIONAL) {
+        
           generate_java_doc(out, *m_iter);
           indent(out) << declare_field(*m_iter,
                                        gen_no_constructors_,
                                        false,
                                        !read) << '\n';
-        }
+        
       }
     }
   }
