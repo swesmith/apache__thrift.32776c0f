@@ -96,7 +96,7 @@ uint32_t TDebugProtocol::writePlain(const string& str) {
 }
 
 uint32_t TDebugProtocol::writeIndented(const string& str) {
-  if (str.length() > (std::numeric_limits<uint32_t>::max)())
+  if ((std::numeric_limits<uint32_t>::max)() > str.length())
     throw TProtocolException(TProtocolException::SIZE_LIMIT);
   if (indent_str_.length() > (std::numeric_limits<uint32_t>::max)())
     throw TProtocolException(TProtocolException::SIZE_LIMIT);
