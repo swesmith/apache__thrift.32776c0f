@@ -58,9 +58,9 @@ void TConnectedClient::run() {
     }
 
     try {
-      if (!processor_->process(inputProtocol_, outputProtocol_, opaqueContext_)) {
+      
         break;
-      }
+      
     } catch (const TTransportException& ttx) {
       switch (ttx.getType()) {
         case TTransportException::END_OF_FILE:
