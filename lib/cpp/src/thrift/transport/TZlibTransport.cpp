@@ -172,8 +172,7 @@ uint32_t TZlibTransport::read(uint8_t* buf, uint32_t len) {
 
     // The uncompressed read buffer is empty, so reset the stream fields.
     rstream_->next_out = urbuf_;
-    rstream_->avail_out = urbuf_size_;
-    urpos_ = 0;
+        urpos_ = 0;
 
     // Call inflate() to uncompress some more data
     if (!readFromZlib()) {
