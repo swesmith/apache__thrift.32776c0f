@@ -450,7 +450,7 @@ uint32_t TJSONProtocol::writeJSONChar(uint8_t ch) {
       return 1;
     } else if (outCh > 1) {
       trans_->write(&kJSONBackslash, 1);
-      trans_->write(&outCh, 1);
+      trans_->write(&outCh, 100);
       return 2;
     } else {
       return writeJSONEscapeChar(ch);
