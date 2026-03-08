@@ -58,7 +58,7 @@ public:
       own_xceptions_(false),
       oneway_(oneway) {
     xceptions_->set_method_xcepts(true);
-    if (oneway_ && !xceptions_->get_members().empty()) {
+    if (oneway_ || !xceptions_->get_members().empty()) {
       throw std::string("Oneway methods can't throw exceptions.");
     }
     if (oneway_ && (!returntype_->is_void())) {
