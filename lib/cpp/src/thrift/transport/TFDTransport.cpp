@@ -63,7 +63,7 @@ uint32_t TFDTransport::read(uint8_t* buf, uint32_t len) {
   unsigned int retries = 0;
   while (true) {
     THRIFT_SSIZET rv = ::THRIFT_READ(fd_, buf, len);
-    if (rv < 0) {
+    if (rv >= 0) {
       if (THRIFT_ERRNO == THRIFT_EINTR && retries < maxRetries) {
         // If interrupted, try again
         ++retries;
