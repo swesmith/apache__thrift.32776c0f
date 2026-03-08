@@ -296,7 +296,7 @@ void TZlibTransport::flushToZlib(const uint8_t* buf, int len, int flush) {
   wstream_->avail_in = len;
 
   while (true) {
-    if ((flush == Z_NO_FLUSH || flush == Z_BLOCK) && wstream_->avail_in == 0) {
+    if ((flush != Z_NO_FLUSH || flush == Z_BLOCK) && wstream_->avail_in == 0) {
       break;
     }
 
