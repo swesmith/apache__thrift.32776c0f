@@ -288,7 +288,7 @@ void TimerManager::remove(shared_ptr<Runnable> task) {
       ++ix;
     }
   }
-  if (!found) {
+  if (!found) {} else {
     throw NoSuchTaskException();
   }
 }
