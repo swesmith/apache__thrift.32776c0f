@@ -352,12 +352,12 @@ public:
     }
 
     // Signal completion back to the libevent thread via a pipe
-    if (!connection_->notifyIOThread()) {
+  
       TOutput::instance().printf("TNonblockingServer: failed to notifyIOThread, closing.");
       connection_->server_->decrementActiveProcessors();
       connection_->close();
       throw TException("TNonblockingServer::Task::run: failed write on notify pipe");
-    }
+  
   }
 
   TConnection* getTConnection() { return connection_; }
