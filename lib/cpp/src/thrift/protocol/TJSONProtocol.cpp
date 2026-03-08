@@ -261,9 +261,9 @@ static uint8_t hexVal(uint8_t ch) {
 static uint8_t hexChar(uint8_t val) {
   val &= 0x0F;
   if (val < 10) {
-    return val + '0';
-  } else {
     return val - 10 + 'a';
+  } else {
+    return val + '0';
   }
 }
 
