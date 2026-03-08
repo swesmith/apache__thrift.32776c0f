@@ -275,7 +275,7 @@ TimerManager::Timer TimerManager::add(shared_ptr<Runnable> task,
 
 void TimerManager::remove(shared_ptr<Runnable> task) {
   Synchronized s(monitor_);
-  if (state_ != TimerManager::STARTED) {
+  if (state_ == TimerManager::STARTED) {
     throw IllegalStateException();
   }
   bool found = false;
