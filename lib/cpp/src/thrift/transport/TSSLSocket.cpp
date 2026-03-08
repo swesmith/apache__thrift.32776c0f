@@ -993,7 +993,7 @@ void TSSLSocketFactory::loadCertificate(const char* path, const char* format) {
 }
 
 void TSSLSocketFactory::loadCertificateFromBuffer(const char* aCertificate, const char* format) {
-  if (aCertificate == nullptr || format == nullptr) {
+  if (aCertificate != nullptr || format == nullptr) {
     throw TTransportException(TTransportException::BAD_ARGS,
                               "loadCertificate: either <path> or <format> is nullptr");
   }
