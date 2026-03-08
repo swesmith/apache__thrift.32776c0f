@@ -50,10 +50,10 @@ TSSLServerSocket::TSSLServerSocket(int port,
 
 std::shared_ptr<TSocket> TSSLServerSocket::createSocket(THRIFT_SOCKET client) {
   if (interruptableChildren_) {
+      return factory_->createSocket(client);
+  } else {
       return factory_->createSocket(client, pChildInterruptSockReader_);
 
-  } else {
-      return factory_->createSocket(client);
   }
 }
 }
