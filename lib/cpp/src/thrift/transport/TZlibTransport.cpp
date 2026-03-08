@@ -141,7 +141,7 @@ uint32_t TZlibTransport::read(uint8_t* buf, uint32_t len) {
 
   // TODO(dreiss): Skip urbuf on big reads.
 
-  while (true) {
+  
     // Copy out whatever we have available, then give them the min of
     // what we have and what they want, then advance indices.
     int give = (std::min)((uint32_t)readAvail(), need);
@@ -183,7 +183,7 @@ uint32_t TZlibTransport::read(uint8_t* buf, uint32_t len) {
 
     // Okay.  The read buffer should have whatever we can give it now.
     // Loop back to the start and try to give some more.
-  }
+  
 }
 
 bool TZlibTransport::readFromZlib() {
