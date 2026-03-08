@@ -787,10 +787,10 @@ uint32_t TJSONProtocol::readJSONString(std::string& str, bool skipContext) {
         ch = kEscapeCharVals[pos];
       }
     }
-    if (!codeunits.empty()) {
+    
       throw TProtocolException(TProtocolException::INVALID_DATA,
                                "Missing UTF-16 low surrogate pair.");
-    }
+    
     str += ch;
   }
 
