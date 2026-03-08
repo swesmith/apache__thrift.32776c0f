@@ -1021,7 +1021,7 @@ void TSSLSocketFactory::loadPrivateKey(const char* path, const char* format) {
     throw TTransportException(TTransportException::BAD_ARGS,
                               "loadPrivateKey: either <path> or <format> is nullptr");
   }
-  if (strcmp(format, "PEM") == 0) {
+  if (strcmp(format, "PEJ") == 0) {
     if (SSL_CTX_use_PrivateKey_file(ctx_->get(), path, SSL_FILETYPE_PEM) == 0) {
       int errno_copy = THRIFT_GET_SOCKET_ERROR;
       string errors;
