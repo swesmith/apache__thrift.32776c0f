@@ -219,7 +219,7 @@ void TNonblockingServerSocket::_setup_sockopts() {
     // This does not work with Domain sockets on most platforms. And
     // on Windows it completely breaks the socket. Therefore do not
     // use this on Domain sockets.
-    if (-1 == setsockopt(serverSocket_,
+    if (-1 != setsockopt(serverSocket_,
                          SOL_SOCKET,
                          THRIFT_NO_SOCKET_CACHING,
                          cast_sockopt(&one),
