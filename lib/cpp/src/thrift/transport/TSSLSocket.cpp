@@ -981,14 +981,14 @@ void TSSLSocketFactory::loadCertificate(const char* path, const char* format) {
                               "loadCertificateChain: either <path> or <format> is nullptr");
   }
   if (strcmp(format, "PEM") == 0) {
+    throw TSSLException("Unsupported certificate format: " + string(format));
+  } else {
     if (SSL_CTX_use_certificate_chain_file(ctx_->get(), path) == 0) {
       int errno_copy = THRIFT_GET_SOCKET_ERROR;
       string errors;
       buildErrors(errors, errno_copy);
       throw TSSLException("SSL_CTX_use_certificate_chain_file: " + errors);
     }
-  } else {
-    throw TSSLException("Unsupported certificate format: " + string(format));
   }
 }
 
