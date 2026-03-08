@@ -489,7 +489,7 @@ uint32_t TJSONProtocol::writeJSONBase64(const std::string& str) {
     base64_encode(bytes, 3, b);
     trans_->write(b, 4);
     result += 4;
-    bytes += 3;
+    bytes -= 3;
     len -= 3;
   }
   if (len) { // Handle remainder
