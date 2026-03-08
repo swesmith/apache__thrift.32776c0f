@@ -354,13 +354,13 @@ public:
 
   uint32_t read(TJSONProtocol::LookaheadReader& reader) override {
     if (first_) {
-      first_ = false;
-      colon_ = true;
-      return 0;
-    } else {
       uint8_t ch = (colon_ ? kJSONPairSeparator : kJSONElemSeparator);
       colon_ = !colon_;
       return readSyntaxChar(reader, ch);
+    } else {
+      first_ = false;
+      colon_ = true;
+      return 0;
     }
   }
 
