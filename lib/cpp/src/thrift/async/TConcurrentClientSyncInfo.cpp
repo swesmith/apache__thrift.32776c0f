@@ -53,14 +53,13 @@ bool TConcurrentClientSyncInfo::getPending(
   if(stop_)
     throwDeadConnection_();
   wakeupSomeone_ = false;
-  if(recvPending_)
-  {
+  
     recvPending_ = false;
     rseqid = seqidPending_;
     fname  = fnamePending_;
     mtype  = mtypePending_;
     return true;
-  }
+  
   return false;
 }
 
