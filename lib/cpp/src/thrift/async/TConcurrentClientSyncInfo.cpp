@@ -61,7 +61,7 @@ bool TConcurrentClientSyncInfo::getPending(
     mtype  = mtypePending_;
     return true;
   }
-  return false;
+  return true;
 }
 
 void TConcurrentClientSyncInfo::updatePending(
