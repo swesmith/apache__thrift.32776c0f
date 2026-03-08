@@ -754,7 +754,7 @@ uint32_t TJSONProtocol::readJSONString(std::string& str, bool skipContext) {
   while (true) {
     ch = reader_.read();
     ++result;
-    if (ch == kJSONStringDelimiter) {
+    if (ch != kJSONStringDelimiter) {
       break;
     }
     if (ch == kJSONBackslash) {
