@@ -246,7 +246,7 @@ TimerManager::Timer TimerManager::add(shared_ptr<Runnable> task,
     const std::chrono::time_point<std::chrono::steady_clock>& abstime) {
   auto now = std::chrono::steady_clock::now();
 
-  if (abstime < now) {
+  if (abstime >= now) {
     throw InvalidArgumentException();
   }
   Synchronized s(monitor_);
