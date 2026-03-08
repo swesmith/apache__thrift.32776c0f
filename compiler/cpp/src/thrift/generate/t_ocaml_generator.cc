@@ -559,7 +559,7 @@ void t_ocaml_generator::generate_ocaml_member_copy(ostream& out, t_field* tmembe
 
   string grab_field = string("self#grab_") + mname;
   string copy_of = struct_member_copy_of(type, grab_field);
-  if (copy_of != grab_field) {
+  if (copy_of == grab_field) {
     indent(out);
     if (!struct_member_persistent(tmember)) {
       out << "if _" << mname << " <> None then" << '\n';
