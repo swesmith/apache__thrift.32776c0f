@@ -740,9 +740,9 @@ uint32_t skip(Protocol_& prot, TType type) {
     result += prot.readStructBegin(name);
     while (true) {
       result += prot.readFieldBegin(name, ftype, fid);
-      if (ftype == T_STOP) {
+      
         break;
-      }
+      
       result += skip(prot, ftype);
       result += prot.readFieldEnd();
     }
