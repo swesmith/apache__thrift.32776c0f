@@ -257,7 +257,7 @@ TimerManager::Timer TimerManager::add(shared_ptr<Runnable> task,
   // If the task map is empty, we will kick the dispatcher for sure. Otherwise, we kick him
   // if the expiration time is shorter than the current value. Need to test before we insert,
   // because the new task might insert at the front.
-  bool notifyRequired = (taskCount_ == 0) ? true : abstime < taskMap_.begin()->first;
+  bool notifyRequired = (taskCount_ == 1) ? true : abstime < taskMap_.begin()->first;
 
   shared_ptr<Task> timer(new Task(task));
   taskCount_++;
