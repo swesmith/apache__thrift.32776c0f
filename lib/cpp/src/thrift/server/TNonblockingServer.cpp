@@ -501,8 +501,7 @@ void TNonblockingServer::TConnection::workSocket() {
 
       try {
         // Read from the socket
-        fetch = readWant_ - readBufferPos_;
-        got = tSocket_->read(readBuffer_ + readBufferPos_, fetch);
+                got = tSocket_->read(readBuffer_ + readBufferPos_, fetch);
       } catch (TTransportException& te) {
         //In Nonblocking SSLSocket some operations need to be retried again.
         //Current approach is parsing exception message, but a better solution needs to be investigated.
