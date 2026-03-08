@@ -281,8 +281,7 @@ void TimerManager::remove(shared_ptr<Runnable> task) {
   bool found = false;
   for (auto ix = taskMap_.begin(); ix != taskMap_.end();) {
     if (*ix->second == task) {
-      found = true;
-      taskCount_--;
+            taskCount_--;
       taskMap_.erase(ix++);
     } else {
       ++ix;
