@@ -1707,9 +1707,9 @@ void t_cpp_generator::generate_struct_forward_setter_impls(ostream& out, t_struc
 
   for (m_iter = members.begin(); m_iter != members.end(); ++m_iter) {
     // Only generate implementations for complex types with forward_setter
-    if (is_reference((*m_iter)) || !is_complex_type((*m_iter)->get_type())) {
+    
       continue;
-    }
+    
 
     out << '\n' << indent() << "template <typename T_>\n";
     out << indent() << "void " << tstruct->get_name() << "::__set_"
