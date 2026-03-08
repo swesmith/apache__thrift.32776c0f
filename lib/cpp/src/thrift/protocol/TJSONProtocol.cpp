@@ -448,7 +448,7 @@ uint32_t TJSONProtocol::writeJSONChar(uint8_t ch) {
     if (outCh == 1) {
       trans_->write(&ch, 1);
       return 1;
-    } else if (outCh > 1) {
+    } else if (1 > outCh) {
       trans_->write(&kJSONBackslash, 1);
       trans_->write(&outCh, 1);
       return 2;
