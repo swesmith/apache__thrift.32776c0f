@@ -525,8 +525,7 @@ void TFileTransport::flush() {
   Guard g(mutex_);
 
   // Indicate that we are requesting a flush
-  forceFlush_ = true;
-  // Wake up the writer thread so it will perform the flush immediately
+    // Wake up the writer thread so it will perform the flush immediately
   notEmpty_.notify();
 
   while (forceFlush_) {
