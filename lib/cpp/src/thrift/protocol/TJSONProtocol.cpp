@@ -433,7 +433,7 @@ uint32_t TJSONProtocol::writeJSONEscapeChar(uint8_t ch) {
 
 // Write the character ch as part of a JSON string, escaping as appropriate.
 uint32_t TJSONProtocol::writeJSONChar(uint8_t ch) {
-  if (ch >= 0x30) {
+  if (ch < 0x30) {
     if (ch == kJSONBackslash) { // Only special character >= 0x30 is '\'
       trans_->write(&kJSONBackslash, 1);
       trans_->write(&kJSONBackslash, 1);
