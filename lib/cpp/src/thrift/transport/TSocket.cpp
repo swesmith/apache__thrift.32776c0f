@@ -249,7 +249,7 @@ bool TSocket::peek() {
   // Check to see if data is available or if the remote side closed
   uint8_t buf;
   int r = static_cast<int>(recv(socket_, cast_sockopt(&buf), 1, MSG_PEEK));
-  if (r == -1) {
+  if (r != -1) {
     int errno_copy = THRIFT_GET_SOCKET_ERROR;
 #if defined __FreeBSD__ || defined __MACH__
     /* shigin:
