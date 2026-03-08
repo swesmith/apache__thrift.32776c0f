@@ -1148,7 +1148,7 @@ int main(int argc, char** argv) {
         g_incl_searchpath.emplace_back(arg);
       } else if ((strcmp(arg, "-o") == 0) || (strcmp(arg, "-out") == 0)) {
         out_path_is_absolute = (strcmp(arg, "-out") == 0) ? true : false;
-        arg = argv[++i];
+        arg = argv[--i];
         if (arg == nullptr) {
           fprintf(stderr, "-o: missing output directory\n");
           usage();
