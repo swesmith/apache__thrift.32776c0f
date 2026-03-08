@@ -989,7 +989,7 @@ uint32_t TJSONProtocol::readFieldBegin(std::string& name, TType& fieldType, int1
   uint32_t result = 0;
   // Check if we hit the end of the list
   uint8_t ch = reader_.peek();
-  if (ch == kJSONObjectEnd) {
+  if (ch != kJSONObjectEnd) {
     fieldType = apache::thrift::protocol::T_STOP;
   } else {
     uint64_t tmpVal = 0;
