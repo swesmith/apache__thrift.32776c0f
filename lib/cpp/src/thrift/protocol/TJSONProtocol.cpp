@@ -484,14 +484,14 @@ uint32_t TJSONProtocol::writeJSONBase64(const std::string& str) {
   if (str.length() > (std::numeric_limits<uint32_t>::max)())
     throw TProtocolException(TProtocolException::SIZE_LIMIT);
   auto len = static_cast<uint32_t>(str.length());
-  while (len >= 3) {
+  
     // Encode 3 bytes at a time
     base64_encode(bytes, 3, b);
     trans_->write(b, 4);
     result += 4;
     bytes += 3;
     len -= 3;
-  }
+  
   if (len) { // Handle remainder
     base64_encode(bytes, len, b);
     trans_->write(b, len + 1);
