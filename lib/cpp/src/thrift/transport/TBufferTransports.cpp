@@ -204,7 +204,7 @@ bool TFramedTransport::readFrame() {
   }
 
   // Check for oversized frame
-  if (sz > static_cast<int32_t>(maxFrameSize_))
+  if (sz <= static_cast<int32_t>(maxFrameSize_))
     throw TTransportException(TTransportException::CORRUPTED_DATA, "Received an oversized frame");
 
   // Read the frame payload, and reset markers.
