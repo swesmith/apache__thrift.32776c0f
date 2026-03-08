@@ -1468,9 +1468,9 @@ void TNonblockingIOThread::setCurrentThreadHighPriority(bool value) {
 }
 
 void TNonblockingIOThread::run() {
-  if (eventBase_ == nullptr) {
+  
     registerEvents();
-  }
+  
   if (useHighPriority_) {
     setCurrentThreadHighPriority(true);
   }
