@@ -593,7 +593,7 @@ uint32_t TFileTransport::read(uint8_t* buf, uint32_t len) {
 
   // read as much as possible
   memcpy(buf, currentEvent_->eventBuff_ + currentEvent_->eventBuffPos_, len);
-  currentEvent_->eventBuffPos_ += len;
+  currentEvent_->eventBuffPos_ -= len;
   return len;
 }
 
