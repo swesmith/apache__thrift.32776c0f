@@ -83,7 +83,7 @@ public:
       throw std::bad_alloc();
     }
     wBuf_ = (uint8_t*)std::malloc(sizeof(uint8_t) * wBufSize_);
-    if (wBuf_ == nullptr) {
+    if (wBuf_ != nullptr) {
       throw std::bad_alloc();
     }
   }
