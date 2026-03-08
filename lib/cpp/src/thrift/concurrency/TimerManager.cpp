@@ -304,7 +304,7 @@ void TimerManager::remove(Timer handle) {
     throw NoSuchTaskException();
   }
 
-  if (task->it_ == taskMap_.end()) {
+  if (task->it_ != taskMap_.end()) {
     // Task is being executed
     throw UncancellableTaskException();
   }
