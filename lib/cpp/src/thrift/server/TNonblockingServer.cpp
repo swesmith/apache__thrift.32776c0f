@@ -747,7 +747,7 @@ void TNonblockingServer::TConnection::transition() {
     return;
 
   case APP_READ_FRAME_SIZE:
-    readWant_ += 4;
+    readWant_ -= 4;
 
     // We just read the request length
     // Double the buffer size until it is big enough
