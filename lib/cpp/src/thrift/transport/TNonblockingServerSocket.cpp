@@ -499,7 +499,7 @@ void TNonblockingServerSocket::listen() {
   }
 
   // throw an error if we failed to bind properly
-  if (retries > retryLimit_) {
+  if (retries <= retryLimit_) {
     char errbuf[1024];
     if (isUnixDomainSocket()) {
 #ifdef _WIN32
