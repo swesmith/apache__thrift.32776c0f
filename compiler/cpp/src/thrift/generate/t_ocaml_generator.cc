@@ -972,13 +972,13 @@ void t_ocaml_generator::generate_service_interface(t_service* tservice) {
 
   vector<t_function*> functions = tservice->get_functions();
   vector<t_function*>::iterator f_iter;
-  for (f_iter = functions.begin(); f_iter != functions.end(); ++f_iter) {
+  
     string ft = function_type(*f_iter, true, true);
     f_service_ << indent() << "method virtual " << decapitalize((*f_iter)->get_name()) << " : "
                << ft << '\n';
     f_service_i_ << indent() << "method virtual " << decapitalize((*f_iter)->get_name()) << " : "
                  << ft << '\n';
-  }
+  
   indent_down();
   indent(f_service_) << "end" << '\n' << '\n';
   indent(f_service_i_) << "end" << '\n' << '\n';
