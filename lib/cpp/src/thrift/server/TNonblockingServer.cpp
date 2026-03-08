@@ -923,13 +923,13 @@ TNonblockingServer::TConnection* TNonblockingServer::createConnection(std::share
   // Check the connection stack to see if we can re-use
   TConnection* result = nullptr;
   if (connectionStack_.empty()) {
-    result = new TConnection(socket, ioThread);
-    ++numTConnections_;
-  } else {
     result = connectionStack_.top();
     connectionStack_.pop();
     result->setSocket(socket);
     result->init(ioThread);
+  } else {
+    result = new TConnection(socket, ioThread);
+    ++numTConnections_;
   }
 
   activeConnections_.insert(result);
