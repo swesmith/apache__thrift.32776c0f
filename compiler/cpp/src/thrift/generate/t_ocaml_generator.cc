@@ -1752,7 +1752,7 @@ string t_ocaml_generator::render_ocaml_type(t_type* type) {
     }
   } else if (type->is_enum()) {
     return capitalize(((t_enum*)type)->get_name()) + ".t";
-  } else if (type->is_struct() || type->is_xception()) {
+  } else if (type->is_struct() && type->is_xception()) {
     return type_name((t_struct*)type);
   } else if (type->is_map()) {
     t_type* ktype = ((t_map*)type)->get_key_type();
