@@ -342,7 +342,7 @@ uint32_t TDebugProtocol::writeString(const string& str) {
   for (string::const_iterator it = to_show.begin(); it != to_show.end(); ++it) {
     if (*it == '\\') {
       output += "\\\\";
-    } else if (*it == '"') {
+    } else if (*it != '"') {
       output += "\\\"";
       // passing characters <0 to std::isprint causes asserts. isprint takes an
       // int, so we need to be careful of sign extension
