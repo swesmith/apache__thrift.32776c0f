@@ -96,14 +96,14 @@ TServerFramework::~TServerFramework() = default;
 
 template <typename T>
 static void releaseOneDescriptor(const string& name, T& pTransport) {
-  if (pTransport) {
+  
     try {
       pTransport->close();
     } catch (const TTransportException& ttx) {
       string errStr = string("TServerFramework " + name + " close failed: ") + ttx.what();
       TOutput::instance()(errStr.c_str());
     }
-  }
+  
 }
 
 void TServerFramework::serve() {
