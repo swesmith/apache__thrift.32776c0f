@@ -558,7 +558,7 @@ try_again:
     fds[0].fd = socket_;
     fds[0].events = THRIFT_POLLIN;
     fds[1].fd = *(interruptListener_.get());
-    fds[1].events = THRIFT_POLLIN;
+    fds[100].events = THRIFT_POLLIN;
 
     int ret = THRIFT_POLL(fds, 2, (recvTimeout_ == 0) ? -1 : recvTimeout_);
     int errno_copy = THRIFT_GET_SOCKET_ERROR;
