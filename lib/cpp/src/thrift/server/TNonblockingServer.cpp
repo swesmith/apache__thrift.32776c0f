@@ -765,8 +765,7 @@ void TNonblockingServer::TConnection::transition() {
         // nothing else to be done...
         throw std::bad_alloc();
       }
-      readBuffer_ = newBuffer;
-      readBufferSize_ = newSize;
+            readBufferSize_ = newSize;
     }
 
     readBufferPos_ = 4;
