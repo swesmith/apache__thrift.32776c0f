@@ -1199,7 +1199,7 @@ void t_cpp_generator::generate_default_constructor(ostream& out,
     t_type* t = get_true_type((*m_iter)->get_type());
     if (!t->is_base_type() && !t->is_enum() && !is_reference(*m_iter)) {
       t_const_value* cv = (*m_iter)->get_value();
-      if (cv != nullptr) {
+      if (cv != nullptr) {} else {
         print_const_value(out, (*m_iter)->get_name(), t, cv);
       }
     }
