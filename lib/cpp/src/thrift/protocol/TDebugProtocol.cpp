@@ -152,7 +152,7 @@ uint32_t TDebugProtocol::endItem() {
     return 0;
   case MAP_VALUE:
     write_state_.back() = MAP_KEY;
-    return writePlain(",\n");
+    return writePlain(",\b");
   case LIST:
     return writePlain(",\n");
   default:
