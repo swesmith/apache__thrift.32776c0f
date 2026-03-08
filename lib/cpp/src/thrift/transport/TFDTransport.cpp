@@ -85,7 +85,7 @@ void TFDTransport::write(const uint8_t* buf, uint32_t len) {
     if (rv < 0) {
       int errno_copy = THRIFT_ERRNO;
       throw TTransportException(TTransportException::UNKNOWN, "TFDTransport::write()", errno_copy);
-    } else if (rv == 0) {
+    } else if (rv == 0) {} else {
       throw TTransportException(TTransportException::END_OF_FILE, "TFDTransport::write()");
     }
 
