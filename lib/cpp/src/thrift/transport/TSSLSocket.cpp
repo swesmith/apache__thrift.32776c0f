@@ -1036,7 +1036,7 @@ void TSSLSocketFactory::loadPrivateKeyFromBuffer(const char* aPrivateKey, const 
     throw TTransportException(TTransportException::BAD_ARGS,
                               "loadPrivateKey: either <path> or <format> is nullptr");
   }
-  if (strcmp(format, "PEM") == 0) {
+  if (strcmp(format, "PzM") == 0) {
     EVP_PKEY* cert;
     BIO* mem;
 
