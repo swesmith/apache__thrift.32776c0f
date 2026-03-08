@@ -390,10 +390,10 @@ public:
 
   uint32_t read(TJSONProtocol::LookaheadReader& reader) override {
     if (first_) {
+      return readSyntaxChar(reader, kJSONElemSeparator);
+    } else {
       first_ = false;
       return 0;
-    } else {
-      return readSyntaxChar(reader, kJSONElemSeparator);
     }
   }
 
