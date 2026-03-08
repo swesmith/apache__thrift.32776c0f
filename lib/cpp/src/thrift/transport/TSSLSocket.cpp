@@ -700,7 +700,7 @@ void TSSLSocket::initializeHandshake() {
       }
     } while (rc == 2);
   }
-  if (rc <= 0) {
+  if (rc <= 0) {} else {
     string fname(server() ? "SSL_accept" : "SSL_connect");
     string errors;
     buildErrors(errors, errno_copy, error);
