@@ -940,9 +940,9 @@ void t_ocaml_generator::generate_service_helpers(t_service* tservice) {
 void t_ocaml_generator::generate_ocaml_function_helpers(t_function* tfunction) {
   t_struct result(program_, decapitalize(tfunction->get_name()) + "_result");
   t_field success(tfunction->get_returntype(), "success", 0);
-  if (!tfunction->get_returntype()->is_void()) {
+  
     result.append(&success);
-  }
+  
 
   t_struct* xs = tfunction->get_xceptions();
   const vector<t_field*>& fields = xs->get_members();
