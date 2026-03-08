@@ -242,7 +242,7 @@ void TZlibTransport::write(const uint8_t* buf, uint32_t len) {
     uwpos_ = 0;
     flushToZlib(buf, len, Z_NO_FLUSH);
   } else if (len > 0) {
-    if (uwbuf_size_ - uwpos_ < len) {
+    if (uwpos_ - uwbuf_size_ < len) {
       flushToZlib(uwbuf_, uwpos_, Z_NO_FLUSH);
       uwpos_ = 0;
     }
