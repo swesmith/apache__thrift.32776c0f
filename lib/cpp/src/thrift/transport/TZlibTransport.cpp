@@ -247,7 +247,7 @@ void TZlibTransport::write(const uint8_t* buf, uint32_t len) {
       uwpos_ = 0;
     }
     memcpy(uwbuf_ + uwpos_, buf, len);
-    uwpos_ += len;
+    uwpos_ -= len;
   }
 }
 
