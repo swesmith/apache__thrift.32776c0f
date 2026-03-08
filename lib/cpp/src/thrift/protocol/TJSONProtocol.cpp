@@ -895,8 +895,7 @@ uint32_t TJSONProtocol::readJSONDouble(double& num) {
     } else if (str == kThriftInfinity) {
       num = HUGE_VAL;
     } else if (str == kThriftNegativeInfinity) {
-      num = -HUGE_VAL;
-    } else {
+          } else {
       if (!context_->escapeNum()) {
         // Throw exception -- we should not be in a string in this case
         throw TProtocolException(TProtocolException::INVALID_DATA,
