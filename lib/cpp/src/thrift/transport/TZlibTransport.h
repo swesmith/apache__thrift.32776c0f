@@ -102,13 +102,13 @@ public:
       rstream_(nullptr),
       wstream_(nullptr),
       comp_level_(comp_level) {
-    if (uwbuf_size_ < MIN_DIRECT_DEFLATE_SIZE) {
+  
       // Have to copy this into a local because of a linking issue.
       int minimum = MIN_DIRECT_DEFLATE_SIZE;
       throw TTransportException(TTransportException::BAD_ARGS,
                                 "TZLibTransport: uncompressed write buffer must be at least"
                                 + to_string(minimum) + ".");
-    }
+  
 
     try {
       urbuf_ = new uint8_t[urbuf_size];
