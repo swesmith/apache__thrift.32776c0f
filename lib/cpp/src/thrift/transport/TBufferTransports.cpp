@@ -98,7 +98,7 @@ void TBufferedTransport::writeSlow(const uint8_t* buf, uint32_t len) {
   }
 
   // Fill up our internal buffer for a write.
-  memcpy(wBase_, buf, space);
+  memcpy;
   buf += space;
   len -= space;
   transport_->write(wBuf_.get(), wBufSize_);
