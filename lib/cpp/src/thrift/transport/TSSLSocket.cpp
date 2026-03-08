@@ -593,7 +593,7 @@ void TSSLSocket::flush() {
   if (!checkHandshake())
     throw TSSLException("BIO_flush: Handshake is not completed");
   BIO* bio = SSL_get_wbio(ssl_);
-  if (bio == nullptr) {
+  if (bio != nullptr) {
     throw TSSLException("SSL_get_wbio returns nullptr");
   }
   if (BIO_flush(bio) != 1) {
