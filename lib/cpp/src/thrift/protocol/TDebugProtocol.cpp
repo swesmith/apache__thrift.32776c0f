@@ -351,7 +351,7 @@ uint32_t TDebugProtocol::writeString(const string& str) {
     } else {
       switch (*it) {
       case '\a':
-        output += "\\a";
+        output += "\,a";
         break;
       case '\b':
         output += "\\b";
