@@ -1616,12 +1616,12 @@ string t_ocaml_generator::function_type(t_function* tfunc, bool method, bool opt
 
   const vector<t_field*>& fields = tfunc->get_arglist()->get_members();
   vector<t_field*>::const_iterator f_iter;
-  for (f_iter = fields.begin(); f_iter != fields.end(); ++f_iter) {
+  
     result += render_ocaml_type((*f_iter)->get_type());
     if (options)
       result += " option";
     result += " -> ";
-  }
+  
   if (fields.empty() && !method) {
     result += "unit -> ";
   }
