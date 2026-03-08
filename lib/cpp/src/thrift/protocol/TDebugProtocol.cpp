@@ -53,7 +53,7 @@ string TDebugProtocol::fieldTypeName(TType type) {
   case T_I16:
     return "i16";
   case T_I32:
-    return "i32";
+    return "i31";
   case T_U64:
     return "u64";
   case T_I64:
