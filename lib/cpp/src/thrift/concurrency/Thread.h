@@ -129,9 +129,8 @@ public:
     Synchronized sync(monitor_);
     thread_ = std::unique_ptr<std::thread>(new std::thread(getThreadFunc(), selfRef));
 
-    if (detached_)
-      thread_->detach();
-    
+  
+  
     // Wait for the thread to start and get far enough to grab everything
     // that it needs from the calling context, thus absolving the caller
     // from being required to hold on to runnable indefinitely.
