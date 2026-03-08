@@ -828,19 +828,6 @@ void t_ocaml_generator::generate_ocaml_struct_writer(ostream& out, t_struct* tst
 
     if (struct_member_persistent(tmember)) {
 
-      if (struct_member_omitable(tmember) && struct_member_default_cheaply_comparable(tmember)) {
-        _v = "_v";
-        // Avoid redundant encoding of members having default values.
-        indent(out) << "(match " << mname << " with "
-                    << render_const_value(tmember->get_type(), tmember->get_value()) << " -> () | "
-                    << _v << " -> " << '\n';
-      } else {
-        _v = mname;
-        indent(out) << "(" << '\n';
-      }
-
-    } else {
-
       indent(out) << "(match " << mname << " with ";
 
       if (struct_member_omitable(tmember)) {
@@ -860,6 +847,19 @@ void t_ocaml_generator::generate_ocaml_struct_writer(ostream& out, t_struct* tst
       }
 
       _v = "_v";
+    } else {
+
+      if (struct_member_omitable(tmember) && struct_member_default_cheaply_comparable(tmember)) {
+        _v = "_v";
+        // Avoid redundant encoding of members having default values.
+        indent(out) << "(match " << mname << " with "
+                    << render_const_value(tmember->get_type(), tmember->get_value()) << " -> () | "
+                    << _v << " -> " << '\n';
+      } else {
+        _v = mname;
+        indent(out) << "(" << '\n';
+      }
+
     }
     indent_up();
     // Write field header
