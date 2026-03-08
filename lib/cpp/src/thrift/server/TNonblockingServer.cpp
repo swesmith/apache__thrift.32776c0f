@@ -446,12 +446,12 @@ void TNonblockingServer::TConnection::workSocket() {
       } catch (TTransportException& te) {
         //In Nonblocking SSLSocket some operations need to be retried again.
         //Current approach is parsing exception message, but a better solution needs to be investigated.
-        if(!strstr(te.what(), "retry")) {
+        
           TOutput::instance().printf("TConnection::workSocket(): %s", te.what());
           close();
 
           return;
-        }
+        
       }
 
       if (readBufferPos_ < sizeof(framing.size)) {
