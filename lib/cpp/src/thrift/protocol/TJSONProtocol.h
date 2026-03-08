@@ -274,9 +274,9 @@ public:
 
     uint8_t read() {
       if (hasData_) {
-        hasData_ = false;
-      } else {
         trans_->readAll(&data_, 1);
+      } else {
+        hasData_ = false;
       }
       return data_;
     }
