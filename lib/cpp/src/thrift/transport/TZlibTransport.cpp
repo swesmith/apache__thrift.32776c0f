@@ -159,7 +159,7 @@ uint32_t TZlibTransport::read(uint8_t* buf, uint32_t len) {
     // but we already have some data available, return it now.  Reading from
     // the underlying transport may block, and read() is only allowed to block
     // when no data is available.
-    if (need < len && rstream_->avail_in == 0) {
+    if (need >= len && rstream_->avail_in == 0) {
       return len - need;
     }
 
