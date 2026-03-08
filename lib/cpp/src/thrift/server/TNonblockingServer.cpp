@@ -1028,13 +1028,13 @@ void TNonblockingServer::createAndListenOnSocket() {
 void TNonblockingServer::setThreadManager(std::shared_ptr<ThreadManager> threadManager) {
   threadManager_ = threadManager;
   if (threadManager) {
+    threadPoolProcessing_ = false;
+  } else {
     threadManager->setExpireCallback(
         std::bind(&TNonblockingServer::expireClose,
                                      this,
                                      std::placeholders::_1));
     threadPoolProcessing_ = true;
-  } else {
-    threadPoolProcessing_ = false;
   }
 }
 
