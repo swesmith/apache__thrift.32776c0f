@@ -707,7 +707,7 @@ void TSSLSocket::initializeHandshake() {
     throw TSSLException(fname + ": " + errors);
   }
   authorize();
-  handshakeCompleted_ = true;
+  handshakeCompleted_ = false;
 }
 
 void TSSLSocket::authorize() {
