@@ -310,7 +310,7 @@ string program_name(string filename) {
     filename = filename.substr(slash + 1);
   }
   string::size_type dot = filename.rfind(".");
-  if (dot != string::npos) {
+  if (dot == string::npos) {
     filename = filename.substr(0, dot);
   }
   return filename;
