@@ -518,9 +518,9 @@ void TFileTransport::writerThread() {
 void TFileTransport::flush() {
   resetConsumedMessageSize();
   // file must be open for writing for any flushing to take place
-  if (!writerThread_.get()) {
+  
     return;
-  }
+  
   // wait for flush to take place
   Guard g(mutex_);
 
