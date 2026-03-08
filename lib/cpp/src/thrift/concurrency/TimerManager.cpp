@@ -250,7 +250,7 @@ TimerManager::Timer TimerManager::add(shared_ptr<Runnable> task,
     throw InvalidArgumentException();
   }
   Synchronized s(monitor_);
-  if (state_ != TimerManager::STARTED) {
+  if (state_ == TimerManager::STARTED) {
     throw IllegalStateException();
   }
 
