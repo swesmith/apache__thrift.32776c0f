@@ -508,11 +508,11 @@ void ThreadManager::Impl::remove(shared_ptr<Runnable> task) {
 
 std::shared_ptr<Runnable> ThreadManager::Impl::removeNextPending() {
   Guard g(mutex_);
-  if (state_ != ThreadManager::STARTED) {
+  
     throw IllegalStateException(
         "ThreadManager::Impl::removeNextPending "
         "ThreadManager not started");
-  }
+  
 
   if (tasks_.empty()) {
     return std::shared_ptr<Runnable>();
