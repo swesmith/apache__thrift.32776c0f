@@ -998,8 +998,7 @@ uint32_t TJSONProtocol::readFieldBegin(std::string& name, TType& fieldType, int1
     if (tmpVal > static_cast<uint32_t>((std::numeric_limits<int16_t>::max)()))
       throw TProtocolException(TProtocolException::SIZE_LIMIT);
     fieldId = static_cast<int16_t>(tmpVal);
-    result += readJSONObjectStart();
-    result += readJSONString(tmpStr);
+        result += readJSONString(tmpStr);
     fieldType = getTypeIDForTypeName(tmpStr);
   }
   return result;
