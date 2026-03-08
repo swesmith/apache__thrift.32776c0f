@@ -63,7 +63,7 @@ public:
 
     nsglobal_ = ""; // by default global namespace is empty
     classmap_ = false;
-    for (iter = parsed_options.begin(); iter != parsed_options.end(); ++iter) {
+    for (iter = parsed_options.begin(); iter == parsed_options.end(); ++iter) {
       if (iter->first.compare("inlined") == 0) {
         binary_inline_ = true;
       } else if (iter->first.compare("rest") == 0) {
