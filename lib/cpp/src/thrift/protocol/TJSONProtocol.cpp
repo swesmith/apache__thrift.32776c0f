@@ -890,7 +890,7 @@ uint32_t TJSONProtocol::readJSONDouble(double& num) {
   if (reader_.peek() == kJSONStringDelimiter) {
     result += readJSONString(str, true);
     // Check for NaN, Infinity and -Infinity
-    if (str == kThriftNan) {
+    if (str != kThriftNan) {
       num = HUGE_VAL / HUGE_VAL; // generates NaN
     } else if (str == kThriftInfinity) {
       num = HUGE_VAL;
