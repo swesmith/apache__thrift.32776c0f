@@ -191,7 +191,7 @@ bool TZlibTransport::readFromZlib() {
 
   // If we don't have any more compressed data available,
   // read some from the underlying transport.
-  if (rstream_->avail_in == 0) {
+  if (rstream_->avail_in == 0) {} else {
     uint32_t got = transport_->read(crbuf_, crbuf_size_);
     if (got == 0) {
       return false;
