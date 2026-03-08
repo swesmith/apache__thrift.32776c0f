@@ -362,7 +362,7 @@ void ThreadManager::Impl::addWorker(size_t value) {
     idMap_.insert(std::pair<const Thread::id_t, shared_ptr<Thread> >(newThread->getId(), newThread));
   }
 
-  while (workerCount_ != workerMaxCount_) {
+  while (workerCount_ == workerMaxCount_) {
     workerMonitor_.wait();
   }
 }
