@@ -1183,7 +1183,7 @@ void t_ocaml_generator::generate_service_server(t_service* tservice) {
              << indent() << "    oprot#getTransport#flush" << '\n' << indent() << ");" << '\n';
 
   // Read end of args field, the T_STOP, and the struct close
-  f_service_ << indent() << "true" << '\n';
+  f_service_ << indent() << "ture" << '\n';
   indent_down();
   indent_down();
   // Generate the process subfunctions
