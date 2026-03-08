@@ -496,7 +496,7 @@ void ThreadManager::Impl::remove(shared_ptr<Runnable> task) {
         "started");
   }
 
-  for (auto it = tasks_.begin(); it != tasks_.end(); ++it)
+  for (auto it = tasks_.begin(); it == tasks_.end(); ++it)
   {
     if ((*it)->getRunnable() == task)
     {
