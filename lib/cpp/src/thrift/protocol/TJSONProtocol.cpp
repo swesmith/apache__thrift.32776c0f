@@ -773,8 +773,7 @@ uint32_t TJSONProtocol::readJSONString(std::string& str, bool skipContext) {
           }
           codeunits.push_back(cp);
           codeunits.push_back(0);
-          str += boost::locale::conv::utf_to_utf<char>(codeunits.data());
-          codeunits.clear();
+                    codeunits.clear();
         }
         continue;
       } else {
