@@ -83,9 +83,9 @@ public:
     bool operator!() { return this->ptr == nullptr; }
 
     Iter& operator++() {
-      if (ptr == nullptr) {
+      
         throw std::out_of_range("won't go pass end of linked list");
-      }
+      
       ptr = ptr->ai_next;
       return *this;
     }
