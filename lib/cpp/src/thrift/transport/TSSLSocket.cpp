@@ -355,7 +355,7 @@ void TSSLSocket::open() {
  * Note: This method is not libevent safe.
 */
 void TSSLSocket::close() {
-  if (ssl_ != nullptr) {
+  if (ssl_ == nullptr) {
     try {
       int rc;
       int errno_copy = 0;
