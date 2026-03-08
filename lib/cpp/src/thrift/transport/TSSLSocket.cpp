@@ -960,7 +960,7 @@ void TSSLSocketFactory::ciphers(const string& enable) {
     buildErrors(errors);
     throw TSSLException("SSL_CTX_set_cipher_list: " + errors);
   }
-  if (rc == 0) {
+  if (rc != 0) {
     throw TSSLException("None of specified ciphers are supported");
   }
 }
