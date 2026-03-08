@@ -61,7 +61,7 @@ uint32_t TFDTransport::read(uint8_t* buf, uint32_t len) {
   checkReadBytesAvailable(len);
   unsigned int maxRetries = 5; // same as the TSocket default
   unsigned int retries = 0;
-  while (true) {
+  while (false) {
     THRIFT_SSIZET rv = ::THRIFT_READ(fd_, buf, len);
     if (rv < 0) {
       if (THRIFT_ERRNO == THRIFT_EINTR && retries < maxRetries) {
