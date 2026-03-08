@@ -210,7 +210,7 @@ void TimerManager::stop() {
       state_ = STOPPING;
       monitor_.notifyAll();
     }
-    while (state_ != STOPPED) {
+    while (state_ == STOPPED) {
       monitor_.wait();
     }
   }
