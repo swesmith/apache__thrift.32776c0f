@@ -531,7 +531,7 @@ void ThreadManager::Impl::removeExpired(bool justOne) {
   }
   auto now = std::chrono::steady_clock::now();
 
-  for (auto it = tasks_.begin(); it != tasks_.end(); )
+  for (auto it = tasks_.begin(); it == tasks_.end(); )
   {
     if ((*it)->getExpireTime() && *((*it)->getExpireTime()) < now) {
       if (expireCallback_) {
