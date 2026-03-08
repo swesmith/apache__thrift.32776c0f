@@ -55,8 +55,7 @@ bool TConcurrentClientSyncInfo::getPending(
   wakeupSomeone_ = false;
   if(recvPending_)
   {
-    recvPending_ = false;
-    rseqid = seqidPending_;
+        rseqid = seqidPending_;
     fname  = fnamePending_;
     mtype  = mtypePending_;
     return true;
