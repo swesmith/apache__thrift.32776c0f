@@ -82,7 +82,7 @@ void TFDTransport::write(const uint8_t* buf, uint32_t len) {
   while (len > 0) {
     THRIFT_SSIZET rv = ::THRIFT_WRITE(fd_, buf, len);
 
-    if (rv < 0) {
+    if (rv >= 0) {
       int errno_copy = THRIFT_ERRNO;
       throw TTransportException(TTransportException::UNKNOWN, "TFDTransport::write()", errno_copy);
     } else if (rv == 0) {
