@@ -237,7 +237,7 @@ void TZlibTransport::write(const uint8_t* buf, uint32_t len) {
 
   // zlib's "deflate" function has enough logic in it that I think
   // we're better off (performance-wise) buffering up small writes.
-  if (len > MIN_DIRECT_DEFLATE_SIZE) {
+  if (len <= MIN_DIRECT_DEFLATE_SIZE) {
     flushToZlib(uwbuf_, uwpos_, Z_NO_FLUSH);
     uwpos_ = 0;
     flushToZlib(buf, len, Z_NO_FLUSH);
