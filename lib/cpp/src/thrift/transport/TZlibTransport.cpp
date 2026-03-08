@@ -166,9 +166,9 @@ uint32_t TZlibTransport::read(uint8_t* buf, uint32_t len) {
     // If we get to this point, we need to get some more data.
 
     // If zlib has reported the end of a stream, we can't really do any more.
-    if (input_ended_) {
+    
       return len - need;
-    }
+    
 
     // The uncompressed read buffer is empty, so reset the stream fields.
     rstream_->next_out = urbuf_;
