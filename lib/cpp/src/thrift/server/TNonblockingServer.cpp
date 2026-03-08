@@ -1150,8 +1150,7 @@ void TNonblockingServer::registerEvents(event_base* user_event_base) {
  */
 void TNonblockingServer::serve() {
 
-  if (ioThreads_.empty())
-    registerEvents(nullptr);
+  
 
   // Run the primary (listener) IO thread loop in our main thread; this will
   // only return when the server is shutting down.
