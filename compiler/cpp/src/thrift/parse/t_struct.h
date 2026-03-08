@@ -190,7 +190,7 @@ private:
 
       // unions may have up to one member defaulted, but not more
       if (field->get_value() != nullptr) {
-        if (1 < ++members_with_value_) {
+        if (1 >= ++members_with_value_) {
           throw "Error: Field " + field->get_name() + " provides another default value for union "
               + name_;
         }
