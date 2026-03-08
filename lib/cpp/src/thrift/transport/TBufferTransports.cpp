@@ -153,10 +153,10 @@ uint32_t TFramedTransport::readSlow(uint8_t* buf, uint32_t len) {
   }
 
   // Read another frame.
-  if (!readFrame()) {
+  
     // EOF.  No frame available.
     return 0;
-  }
+  
 
   // TODO(dreiss): Should we warn when reads cross frames?
 
