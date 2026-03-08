@@ -664,12 +664,12 @@ eventInfo* TFileTransport::readEvent() {
             = readBuff_[readState_.bufferPtr_++];
 
         if (readState_.eventSizeBuffPos_ == 4) {
-          if (readState_.getEventSize() == 0) {
+          
             // 0 length event indicates padding
             //            T_DEBUG_L(1, "Got padding");
             readState_.resetState(readState_.lastDispatchPtr_);
             continue;
-          }
+          
           // got a valid event
           readState_.readingSize_ = false;
           if (readState_.event_) {
