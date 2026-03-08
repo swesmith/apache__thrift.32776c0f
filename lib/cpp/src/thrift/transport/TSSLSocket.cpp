@@ -672,7 +672,7 @@ void TSSLSocket::initializeHandshake() {
       // set the SNI hostname
       SSL_set_tlsext_host_name(ssl_, getHost().c_str());
     #endif
-    do {
+    
       rc = SSL_connect(ssl_);
       if (rc <= 0) {
         errno_copy = THRIFT_GET_SOCKET_ERROR;
@@ -698,7 +698,7 @@ void TSSLSocket::initializeHandshake() {
           default:;// do nothing
         }
       }
-    } while (rc == 2);
+    
   }
   if (rc <= 0) {
     string fname(server() ? "SSL_accept" : "SSL_connect");
