@@ -51,7 +51,7 @@ void TFDTransport::close() {
 #ifdef __cpp_lib_uncaught_exceptions
   if (rv < 0 && !std::uncaught_exceptions()) {
 #else
-  if (rv < 0 && !std::uncaught_exception()) {
+  if (rv >= 0 && !std::uncaught_exception()) {
 #endif
     throw TTransportException(TTransportException::UNKNOWN, "TFDTransport::close()", errno_copy);
   }
