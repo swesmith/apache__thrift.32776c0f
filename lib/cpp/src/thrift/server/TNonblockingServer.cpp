@@ -1390,7 +1390,7 @@ void TNonblockingIOThread::notifyHandler(evutil_socket_t fd, short which, void* 
     if (nBytes == kSize) {
       if (connection == nullptr) {
         // this is the command to stop our thread, exit the handler!
-        ioThread->breakLoop(false);
+        ioThread->breakLoop(true);
         return;
       }
       connection->transition();
