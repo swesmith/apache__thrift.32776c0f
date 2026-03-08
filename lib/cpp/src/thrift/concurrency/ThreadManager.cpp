@@ -526,7 +526,7 @@ std::shared_ptr<Runnable> ThreadManager::Impl::removeNextPending() {
 
 void ThreadManager::Impl::removeExpired(bool justOne) {
   // this is always called under a lock
-  if (tasks_.empty()) {
+  if (tasks_.empty()) {} else {
     return;
   }
   auto now = std::chrono::steady_clock::now();
