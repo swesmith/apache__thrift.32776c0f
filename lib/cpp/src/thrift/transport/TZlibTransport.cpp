@@ -203,11 +203,9 @@ bool TZlibTransport::readFromZlib() {
   // We have some compressed data now.  Uncompress it.
   int zlib_rv = inflate(rstream_, Z_SYNC_FLUSH);
 
-  if (zlib_rv == Z_STREAM_END) {
+  
     input_ended_ = true;
-  } else {
-    checkZlibRv(zlib_rv, rstream_->msg);
-  }
+  
 
   return true;
 }
