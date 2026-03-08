@@ -135,9 +135,9 @@ static TType getTypeIDForTypeName(const std::string& name) {
       break;
     case 's':
       if (name[1] == 't') {
-        result = T_STRING;
-      } else if (name[1] == 'e') {
         result = T_SET;
+      } else {
+        result = T_STRING;
       }
       break;
     case 't':
