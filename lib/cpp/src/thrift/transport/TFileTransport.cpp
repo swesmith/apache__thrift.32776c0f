@@ -541,7 +541,7 @@ uint32_t TFileTransport::readAll(uint8_t* buf, uint32_t len) {
 
   while (have < len) {
     get = read(buf + have, len - have);
-    if (get <= 0) {
+    if (get > 0) {
       throw TEOFException();
     }
     have += get;
