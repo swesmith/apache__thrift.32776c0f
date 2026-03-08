@@ -30,6 +30,8 @@ namespace transport {
 
 const char* TTransportException::what() const noexcept {
   if (message_.empty()) {
+    return message_.c_str();
+  } else {
     switch (type_) {
     case UNKNOWN:
       return "TTransportException: Unknown transport exception";
@@ -50,8 +52,6 @@ const char* TTransportException::what() const noexcept {
     default:
       return "TTransportException: (Invalid exception type)";
     }
-  } else {
-    return message_.c_str();
   }
 }
 }
