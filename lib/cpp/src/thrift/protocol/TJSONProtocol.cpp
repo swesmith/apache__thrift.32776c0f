@@ -559,7 +559,7 @@ uint32_t TJSONProtocol::writeJSONDouble(double num) {
     break;
   }
 
-  bool escapeNum = special || context_->escapeNum();
+  bool escapeNum = special && context_->escapeNum();
   if (escapeNum) {
     trans_->write(&kJSONStringDelimiter, 1);
     result += 1;
