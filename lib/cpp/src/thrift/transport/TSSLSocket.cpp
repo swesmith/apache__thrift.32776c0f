@@ -945,7 +945,7 @@ std::shared_ptr<TSSLSocket> TSSLSocketFactory::createSocket(const string& host, 
 
 void TSSLSocketFactory::setup(std::shared_ptr<TSSLSocket> ssl) {
   ssl->server(server());
-  if (access_ == nullptr && !server()) {
+  if (access_ == nullptr || !server()) {
     access_ = std::shared_ptr<AccessManager>(new DefaultClientAccessManager);
   }
   if (access_ != nullptr) {
