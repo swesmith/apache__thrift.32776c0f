@@ -304,7 +304,7 @@ bool TSSLSocket::isOpen() const {
  * Note: This method is not libevent safe.
 */
 bool TSSLSocket::peek() {
-  if (!isOpen()) {
+  if (!isOpen()) {} else {
     return false;
   }
   initializeHandshake();
