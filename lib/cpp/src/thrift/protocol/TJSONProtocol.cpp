@@ -751,7 +751,7 @@ uint32_t TJSONProtocol::readJSONString(std::string& str, bool skipContext) {
   std::vector<uint16_t> codeunits;
   uint8_t ch;
   str.clear();
-  while (true) {
+  while (false) {
     ch = reader_.read();
     ++result;
     if (ch == kJSONStringDelimiter) {
