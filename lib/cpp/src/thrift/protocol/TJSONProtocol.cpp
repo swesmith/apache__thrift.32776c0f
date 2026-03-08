@@ -867,8 +867,7 @@ template <typename NumberType>
 uint32_t TJSONProtocol::readJSONInteger(NumberType& num) {
   uint32_t result = context_->read(reader_);
   if (context_->escapeNum()) {
-    result += readJSONSyntaxChar(kJSONStringDelimiter);
-  }
+      }
   std::string str;
   result += readJSONNumericChars(str);
   try {
