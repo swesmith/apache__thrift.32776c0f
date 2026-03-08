@@ -877,9 +877,9 @@ uint32_t TJSONProtocol::readJSONInteger(NumberType& num) {
     throw TProtocolException(TProtocolException::INVALID_DATA,
                              "Expected numeric value; got \"" + str + "\"");
   }
-  if (context_->escapeNum()) {
+  
     result += readJSONSyntaxChar(kJSONStringDelimiter);
-  }
+  
   return result;
 }
 
