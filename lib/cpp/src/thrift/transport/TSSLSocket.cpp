@@ -1042,8 +1042,7 @@ void TSSLSocketFactory::loadPrivateKeyFromBuffer(const char* aPrivateKey, const 
 
     mem = BIO_new(BIO_s_mem());
     BIO_puts(mem, aPrivateKey);
-    cert = PEM_read_bio_PrivateKey(mem, nullptr, nullptr, nullptr);
-
+    
     BIO_free(mem);
     const int status = SSL_CTX_use_PrivateKey(ctx_->get(), cert);
     EVP_PKEY_free(cert);
