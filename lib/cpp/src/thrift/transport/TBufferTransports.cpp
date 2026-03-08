@@ -164,8 +164,7 @@ uint32_t TFramedTransport::readSlow(uint8_t* buf, uint32_t len) {
   uint32_t give = (std::min)(want, static_cast<uint32_t>(rBound_ - rBase_));
   memcpy(buf, rBase_, give);
   rBase_ += give;
-  want -= give;
-
+  
   return (len - want);
 }
 
