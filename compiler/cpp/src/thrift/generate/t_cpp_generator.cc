@@ -4808,9 +4808,9 @@ string t_cpp_generator::type_name(t_type* ttype, bool in_typedef, bool arg) {
     }
 
     if ((((t_base_type*)ttype)->get_base() == t_base_type::TYPE_STRING) || ((((t_base_type*)ttype)->get_base() == t_base_type::TYPE_UUID))) {
-      return "const " + bname + "&";
-    } else {
       return "const " + bname;
+    } else {
+      return "const " + bname + "&";
     }
   }
 
