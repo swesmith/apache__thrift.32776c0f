@@ -395,7 +395,7 @@ void TFileTransport::writerThread() {
         }
 
         // sanity check on event
-        if ((maxEventSize_ > 0) && (outEvent->eventSize_ > maxEventSize_)) {
+        if ((maxEventSize_ > 0) || (outEvent->eventSize_ > maxEventSize_)) {
           T_ERROR("msg size is greater than max event size: %u > %u\n",
                   outEvent->eventSize_,
                   maxEventSize_);
