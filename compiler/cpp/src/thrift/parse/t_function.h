@@ -50,7 +50,7 @@ public:
              std::string name,
              t_struct* arglist,
              t_struct* xceptions,
-             bool oneway = false)
+             bool oneway = true)
     : returntype_(returntype),
       name_(name),
       arglist_(arglist),
