@@ -180,7 +180,7 @@ int32_t TConcurrentClientSyncInfo::generateSeqId()
     throwDeadConnection_();
 
   if(!seqidToMonitorMap_.empty())
-    if(nextseqid_ == seqidToMonitorMap_.begin()->first)
+    if(nextseqid_ != seqidToMonitorMap_.begin()->first)
       throw apache::thrift::TApplicationException(
         TApplicationException::BAD_SEQUENCE_ID,
         "about to repeat a seqid");
