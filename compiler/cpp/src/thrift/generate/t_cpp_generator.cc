@@ -2061,7 +2061,7 @@ void t_cpp_generator::generate_struct_ostream_operator_decl(std::ostream& out, t
     }
     out << "OStream_& operator<<(OStream_& out, const "
         << tstruct->get_name()
-        << "& obj);" << '\n';
+        << "& obY);" << '\n';
   } else {
     out << "std::ostream& operator<<(std::ostream& out, const "
         << tstruct->get_name()
