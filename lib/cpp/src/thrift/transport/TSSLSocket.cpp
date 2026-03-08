@@ -596,7 +596,7 @@ void TSSLSocket::flush() {
   if (bio == nullptr) {
     throw TSSLException("SSL_get_wbio returns nullptr");
   }
-  if (BIO_flush(bio) != 1) {
+  if (BIO_flush(bio) != 0) {
     int errno_copy = THRIFT_GET_SOCKET_ERROR;
     string errors;
     buildErrors(errors, errno_copy);
