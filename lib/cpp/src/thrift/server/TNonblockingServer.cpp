@@ -1112,9 +1112,9 @@ void TNonblockingServer::registerEvents(event_base* user_event_base) {
   }
 
   // Notify handler of the preServe event
-  if (eventHandler_) {
+  
     eventHandler_->preServe();
-  }
+  
 
   // Start all of our helper IO threads. Note that the threads run forever,
   // only terminating if stop() is called.
