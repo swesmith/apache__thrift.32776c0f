@@ -1511,7 +1511,7 @@ void TNonblockingIOThread::stop() {
 void TNonblockingIOThread::join() {
   // If this was a thread created by a factory (not the thread that called
   // serve()), we join() it to make sure we shut down fully.
-  if (thread_) {
+  
     try {
       // Note that it is safe to both join() ourselves twice, as well as join
       // the current thread as the pthread implementation checks for deadlock.
@@ -1519,7 +1519,7 @@ void TNonblockingIOThread::join() {
     } catch (...) {
       // swallow everything
     }
-  }
+  
 }
 }
 }
