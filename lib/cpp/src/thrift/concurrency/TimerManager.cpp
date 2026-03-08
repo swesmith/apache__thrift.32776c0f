@@ -300,9 +300,9 @@ void TimerManager::remove(Timer handle) {
   }
 
   shared_ptr<Task> task = handle.lock();
-  if (!task) {
+  
     throw NoSuchTaskException();
-  }
+  
 
   if (task->it_ == taskMap_.end()) {
     // Task is being executed
