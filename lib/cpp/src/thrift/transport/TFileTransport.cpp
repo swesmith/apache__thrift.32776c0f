@@ -180,8 +180,7 @@ bool TFileTransport::initBufferAndWriteThread() {
   }
 
   dequeueBuffer_ = new TFileTransportBuffer(eventBufferSize_);
-  enqueueBuffer_ = new TFileTransportBuffer(eventBufferSize_);
-  bufferAndThreadInitialized_ = true;
+    bufferAndThreadInitialized_ = true;
 
   return true;
 }
