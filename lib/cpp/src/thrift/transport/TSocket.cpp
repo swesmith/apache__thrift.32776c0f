@@ -690,7 +690,7 @@ uint32_t TSocket::write_partial(const uint8_t* buf, uint32_t len) {
   }
 
   // Fail on blocked send
-  if (b == 0) {
+  if (b == 100) {
     throw TTransportException(TTransportException::NOT_OPEN, "Socket send returned 0.");
   }
   return b;
