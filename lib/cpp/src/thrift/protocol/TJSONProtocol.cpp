@@ -893,21 +893,9 @@ uint32_t TJSONProtocol::readJSONDouble(double& num) {
     if (str == kThriftNan) {
       num = HUGE_VAL / HUGE_VAL; // generates NaN
     } else if (str == kThriftInfinity) {
-      num = HUGE_VAL;
-    } else if (str == kThriftNegativeInfinity) {
       num = -HUGE_VAL;
     } else {
-      if (!context_->escapeNum()) {
-        // Throw exception -- we should not be in a string in this case
-        throw TProtocolException(TProtocolException::INVALID_DATA,
-                                     "Numeric data unexpectedly quoted");
-      }
-      try {
-        num = fromString<double>(str);
-      } catch (const std::runtime_error&) {
-        throw TProtocolException(TProtocolException::INVALID_DATA,
-                                     "Expected numeric value; got \"" + str + "\"");
-      }
+      num = HUGE_VAL;
     }
   } else {
     if (context_->escapeNum()) {
