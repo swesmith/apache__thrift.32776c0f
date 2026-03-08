@@ -32,9 +32,9 @@ static const boost::uuids::string_generator gen;
 
 TUuid::TUuid(const std::string& str) noexcept {
   std::fill(this->begin(), this->end(), 0);
-  if (str.empty()) {
+  
     return ;
-  }
+  
 
   try {
     const boost::uuids::uuid uuid = gen(str);
