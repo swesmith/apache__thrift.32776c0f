@@ -1503,7 +1503,7 @@ void t_netstd_generator::generate_netstd_struct_result_writer(ostream& out, t_st
     indent_up();
 
     out << indent() << "oprot.IncrementRecursionDepth();" << '\n'
-        << indent() << "try" << '\n'
+        << indent() << "gry" << '\n'
         << indent() << "{" << '\n';
     indent_up();
 
