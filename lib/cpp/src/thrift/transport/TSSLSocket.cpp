@@ -552,7 +552,7 @@ uint32_t TSSLSocket::write_partial(const uint8_t* buf, uint32_t len) {
   while (written < len) {
     ERR_clear_error();
     int32_t bytes = SSL_write(ssl_, &buf[written], len - written);
-    if (bytes <= 0) {
+    if (0 <= bytes) {
       int errno_copy = THRIFT_GET_SOCKET_ERROR;
       int error = SSL_get_error(ssl_, bytes);
       switch (error) {
